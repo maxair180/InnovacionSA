@@ -1,0 +1,47 @@
+@startuml
+
+node "Servidor Principal\nDC01" {
+
+  database "CRM_Comercial" as CRM
+
+}
+
+node "Servidor Secundario\nNODE01" {
+
+  database "Mirror CRM" as MIRROR
+
+}
+
+node "Servidor BI" {
+
+  database "DW_Comercial" as DW
+
+  component "ETL SSIS" as ETL
+
+}
+
+node "Servidor Aplicación" {
+
+  component "Node.js + Express" as APP
+
+}
+
+node "Clientes Web" {
+
+  component "Navegador" as WEB
+
+}
+
+WEB --> APP
+
+APP --> CRM
+
+CRM --> MIRROR
+
+ETL --> CRM
+
+ETL --> DW
+
+APP --> DW : Consultas Reportes
+
+@enduml

@@ -1,0 +1,90 @@
+@startuml
+
+entity "Rol" as Rol {
+    * id_rol : int
+    --
+    nombre : varchar
+}
+
+entity "Usuario" as Usuario {
+    * id_usuario : int
+    --
+    id_rol : int
+    nombre : varchar
+    correo : varchar
+    password : varchar
+}
+
+entity "Cliente" as Cliente {
+    * id_cliente : int
+    --
+    nombre_comercial : varchar
+    direccion : varchar
+    telefono : varchar
+    celular : varchar
+    correo : varchar
+    tipo_cliente : varchar
+}
+
+entity "Contacto" as Contacto {
+    * id_contacto : int
+    --
+    id_cliente : int
+    nombre : varchar
+    telefono : varchar
+    correo : varchar
+}
+
+entity "Etapa" as Etapa {
+    * id_etapa : int
+    --
+    nombre : varchar
+    porcentaje : int
+}
+
+entity "Oportunidad" as Oportunidad {
+    * id_oportunidad : int
+    --
+    id_cliente : int
+    id_usuario : int
+    id_etapa : int
+    estado : varchar
+    fecha_inicio : date
+    fecha_cierre : date
+    monto_potencial : decimal
+    monto_ponderado : decimal
+}
+
+entity "Actividad" as Actividad {
+    * id_actividad : int
+    --
+    id_oportunidad : int
+    id_usuario : int
+    tipo : varchar
+    prioridad : varchar
+    comentario : varchar
+}
+
+entity "Auditoria" as Auditoria {
+    * id_auditoria : int
+    --
+    tabla : varchar
+    accion : varchar
+    fecha : datetime
+}
+
+Rol ||--o{ Usuario
+
+Cliente ||--o{ Contacto
+
+Cliente ||--o{ Oportunidad
+
+Usuario ||--o{ Oportunidad
+
+Etapa ||--o{ Oportunidad
+
+Oportunidad ||--o{ Actividad
+
+Usuario ||--o{ Actividad
+
+@enduml
