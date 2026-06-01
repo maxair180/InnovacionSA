@@ -1,0 +1,11 @@
+*.ssmssln
+*.ssmssqlproj
+*.user
+*.suo
+*.dbmdl
+~*
+*.tmp
+.vscode/
+.idea/
+*.log
+*.bak
